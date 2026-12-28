@@ -1,0 +1,333 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CropCare crop disease detection and farm health monitoring">
+    <title>CropCare - Crop Disease Detection</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <header class="header">
+        <h1>🌱 CropCare</h1>
+        <p data-translation="tagline">Smart Crop Health Monitoring and Disease Analysis</p>
+    </header>
+
+    <main class="container">
+
+        <!-- AUTHENTICATION -->
+        <section id="authSection" class="auth-section">
+            <div class="auth-card">
+
+                <h2 data-translation="welcome">Welcome to CropCare</h2>
+                <p data-translation="intro">Login or create an account to continue.</p>
+
+                <div class="auth-tabs">
+                    <button type="button" id="loginTab" class="active" data-translation="login">Login</button>
+                    <button type="button" id="registerTab" data-translation="register">Register</button>
+                </div>
+
+                <p id="authMessage" role="alert" aria-live="polite"></p>
+
+                <!-- LOGIN -->
+                <form id="loginForm" autocomplete="on">
+                    <h3 data-translation="loginHeading">Login to your account</h3>
+
+                    <label for="loginEmail" data-translation="email">Email address</label>
+                    <input
+                        type="email"
+                        id="loginEmail"
+                        name="email"
+                        autocomplete="username"
+                        required
+                    >
+
+                    <label for="loginPassword" data-translation="password">Password</label>
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        name="password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <button type="submit" data-translation="login">Login</button>
+                </form>
+
+                <!-- REGISTER -->
+                <form id="registerForm" hidden autocomplete="on">
+                    <h3 data-translation="createAccount">Create a new account</h3>
+
+                    <label for="registerName" data-translation="fullName">Full name</label>
+                    <input
+                        type="text"
+                        id="registerName"
+                        name="name"
+                        autocomplete="name"
+                        required
+                    >
+
+                    <label for="registerEmail" data-translation="email">Email address</label>
+                    <input
+                        type="email"
+                        id="registerEmail"
+                        name="email"
+                        autocomplete="email"
+                        required
+                    >
+
+                    <label for="registerPassword" data-translation="password">Password</label>
+                    <input
+                        type="password"
+                        id="registerPassword"
+                        name="password"
+                        minlength="8"
+                        autocomplete="new-password"
+                        required
+                    >
+
+                    <label for="confirmPassword" data-translation="confirmPassword">Confirm password</label>
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        name="confirmPassword"
+                        minlength="8"
+                        autocomplete="new-password"
+                        required
+                    >
+
+                    <label for="registerLanguage" data-translation="preferredLanguage">Preferred language</label>
+                    <select id="registerLanguage" name="language">
+                        <option value="en">English</option>
+                        <option value="ta">Tamil</option>
+                        <option value="hi">Hindi</option>
+                        <option value="te">Telugu</option>
+                        <option value="ml">Malayalam</option>
+                        <option value="kn">Kannada</option>
+                        <option value="ja">Japanese</option>
+                        <option value="zh">Chinese</option>
+                        <option value="ms">Malay</option>
+                    </select>
+
+                    <button type="submit" data-translation="createAccount">Create Account</button>
+                </form>
+
+            </div>
+        </section>
+
+        <!-- DASHBOARD -->
+        <section id="dashboardSection" hidden>
+
+            <div class="dashboard-header">
+                <div>
+                    <h2 data-translation="dashboard">Crop Disease Dashboard</h2>
+                    <p id="welcomeUser">Welcome!</p>
+                </div>
+
+                <button type="button" id="logoutButton" data-translation="logout">Logout</button>
+            </div>
+
+            <!-- LANGUAGE SETTINGS -->
+            <div class="form-card">
+                <h3 data-translation="languageSettings">Language Settings</h3>
+
+                <label for="dashboardLanguage" data-translation="dashboardLanguage">Dashboard language</label>
+
+                <select id="dashboardLanguage">
+                    <option value="en">English</option>
+                    <option value="ta">Tamil</option>
+                    <option value="hi">Hindi</option>
+                    <option value="te">Telugu</option>
+                    <option value="ml">Malayalam</option>
+                    <option value="kn">Kannada</option>
+                    <option value="ja">Japanese</option>
+                    <option value="zh">Chinese</option>
+                    <option value="ms">Malay</option>
+                </select>
+            </div>
+
+            <!-- FARM DETAILS -->
+            <div class="form-card">
+                <h2 data-translation="farmDetails">Farm Details</h2>
+
+                <label for="fieldArea" data-translation="fieldArea">Field area (acres)</label>
+                <input
+                    type="number"
+                    id="fieldArea"
+                    min="0.01"
+                    step="any"
+                    value="1"
+                    required
+                >
+
+                <label for="expectedYield" data-translation="expectedYield">Expected yield per acre (kg)</label>
+                <input
+                    type="number"
+                    id="expectedYield"
+                    min="0"
+                    step="any"
+                    value="1000"
+                    required
+                >
+
+                <label for="cropPrice" data-translation="cropPrice">Crop price per kg (₹)</label>
+                <input
+                    type="number"
+                    id="cropPrice"
+                    min="0"
+                    step="any"
+                    value="20"
+                    required
+                >
+
+                <label for="humidity" data-translation="humidity">Humidity (%)</label>
+                <input
+                    type="number"
+                    id="humidity"
+                    min="0"
+                    max="100"
+                    step="any"
+                    value="60"
+                    required
+                >
+
+                <label for="nearbyInfectedFields" data-translation="nearbyFields">Nearby infected fields</label>
+                <input
+                    type="number"
+                    id="nearbyInfectedFields"
+                    min="0"
+                    step="1"
+                    value="0"
+                    required
+                >
+            </div>
+
+            <!-- IMAGE UPLOAD -->
+            <div class="upload-card">
+                <h2 data-translation="uploadTitle">Upload Crop Image</h2>
+
+                <p data-translation="uploadDescription">
+                    Select a clear image of the affected crop leaf.
+                </p>
+
+                <div id="uploadArea">
+                    <input
+                        type="file"
+                        id="imageInput"
+                        accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+                    >
+
+                    <p data-translation="chooseImage">Choose an image from your device.</p>
+                </div>
+
+                <div id="previewContainer" hidden>
+                    <img id="imagePreview" alt="Selected crop image preview">
+                    <button type="button" id="removeButton" data-translation="remove">Remove Image</button>
+                </div>
+
+                <button type="button" id="analyzeButton" data-translation="analyze">Analyze Crop</button>
+
+                <div id="loading" hidden aria-live="polite">
+                    <p data-translation="analyzing">Analyzing your crop image. Please wait...</p>
+                </div>
+            </div>
+
+            <!-- ERROR MESSAGE -->
+            <div id="errorMessage" hidden role="alert">
+                <p id="errorText"></p>
+            </div>
+
+            <!-- RESULTS -->
+            <section id="resultCard" hidden>
+                <h2 data-translation="results">Analysis Results</h2>
+
+                <div class="result-grid">
+
+                    <p>
+                        <span class="result-label" data-translation="crop">Crop:</span>
+                        <strong id="resultCrop">Not available</strong>
+                    </p>
+
+                    <p>
+                        <span class="result-label" data-translation="disease">Disease:</span>
+                        <strong id="resultDisease">Not available</strong>
+                    </p>
+
+                    <p>
+                        <span class="result-label" data-translation="confidence">Confidence:</span>
+                        <strong id="resultConfidence">Not available</strong>
+                    </p>
+
+                    <p>
+                        <span class="result-label" data-translation="severity">Severity:</span>
+                        <strong id="resultSeverity">Not available</strong>
+                    </p>
+
+                    <p>
+                        <span class="result-label" data-translation="affectedArea">Affected area:</span>
+                        <strong id="resultAffectedArea">Not available</strong>
+                    </p>
+
+                    <p>
+                        <span class="result-label" data-translation="yieldLoss">Estimated yield loss:</span>
+                        <strong id="resultLoss">Not available</strong>
+                    </p>
+
+                    <p>
+                        <span class="result-label" data-translation="financialLoss">Estimated financial loss:</span>
+                        <strong id="resultFinancialLoss">Not available</strong>
+                    </p>
+
+                    <p>
+                        <span class="result-label" data-translation="urgency">Urgency:</span>
+                        <strong id="resultUrgency">Not available</strong>
+                    </p>
+
+                    <p>
+                        <span class="result-label" data-translation="spreadRisk">Spread risk:</span>
+                        <strong id="resultSpread">Not available</strong>
+                    </p>
+
+                </div>
+
+                <p id="farmerMessage"></p>
+
+                <h3 data-translation="treatment">Treatment Information</h3>
+
+                <p id="treatmentIntro" data-translation="treatmentIntro">
+                    Treatment guidance should be confirmed with a local agricultural expert.
+                </p>
+
+                <div id="treatmentPlan"></div>
+                <div id="phaseList"></div>
+                <div id="resultAction"></div>
+
+                <p class="disclaimer" data-translation="disclaimer">
+                    Note: Severity, yield-loss, and spread-risk estimates use illustrative MVP calculations. They are not scientifically validated agricultural forecasts.
+                </p>
+
+                <div class="result-buttons">
+                    <button type="button" id="speakButton" data-translation="readResult">Read Result</button>
+                    <button type="button" id="priorityButton" data-translation="priority">Mark Priority</button>
+                    <button type="button" id="treatedButton" data-translation="treated">Mark as Treated</button>
+                </div>
+
+            </section>
+
+            <!-- PREDICTION HISTORY -->
+            <section class="history-section">
+                <h2 id="historyHeadingText" data-translation="history">Prediction History</h2>
+
+                <button type="button" id="refreshHistory" data-translation="refresh">Refresh History</button>
+
+                <div id="predictionHistory" aria-live="polite"></div>
+            </section>
+
+        </section>
+    </main>
+
+    <script src="/script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+
+Flask
+Flask-SQLAlchemy
+Flask-Login
+torch
+torchvision
+Pillow
+numpy
+opencv-python
+edge-tts
+deep-translator

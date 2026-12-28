@@ -1,0 +1,1036 @@
+
+/* =========================================
+   CROPCARE - COMPLETE RESPONSIVE STYLESHEET
+   Theme: Emerald Green + Warm Ivory
+========================================= */
+
+:root {
+    --primary: #174b35;
+    --primary-dark: #103725;
+    --primary-light: #e5f0e8;
+    --secondary: #347a55;
+    --accent: #8b3d43;
+    --background: #f7f6ef;
+    --surface: #ffffff;
+    --surface-soft: #f0f5ef;
+    --text: #263a30;
+    --muted: #718078;
+    --border: #dce6dc;
+    --success: #26734b;
+    --warning: #b7791f;
+    --danger: #b34242;
+    --shadow: 0 8px 25px rgba(25, 64, 44, 0.08);
+    --radius: 14px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+a {
+    color: var(--secondary);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* =========================================
+   COMMON LAYOUT
+========================================= */
+
+.container,
+.main-container {
+    width: min(1180px, 92%);
+    margin: 0 auto;
+}
+
+.section {
+    margin: 28px 0;
+}
+
+.section-title {
+    font-size: 23px;
+    color: var(--primary);
+    margin-bottom: 16px;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.card,
+.panel,
+.dashboard-card,
+.upload-card,
+.result-card,
+.history-card,
+.auth-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.card,
+.panel,
+.dashboard-card {
+    padding: 24px;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: 20px 0;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.header {
+    background: var(--primary);
+    color: white;
+    padding: 18px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+}
+
+.header h1,
+.header h2,
+.logo {
+    color: white;
+    font-weight: 750;
+}
+
+.header p {
+    color: #e2eee5;
+    font-size: 13px;
+}
+
+.header nav,
+.nav-links,
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.header a {
+    color: white;
+}
+
+.header button {
+    background: transparent;
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    padding: 9px 15px;
+    border-radius: 8px;
+}
+
+.header button:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.header select {
+    background: white;
+    color: var(--primary);
+    border: 0;
+    padding: 9px 12px;
+    border-radius: 8px;
+    max-width: 180px;
+}
+
+/* =========================================
+   AUTHENTICATION
+========================================= */
+
+.auth-section {
+    min-height: 100vh;
+    padding: 35px 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background:
+        radial-gradient(circle at top left, #e2eee3, transparent 45%),
+        var(--background);
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 460px;
+}
+
+.auth-card {
+    padding: 36px;
+    border-radius: 18px;
+}
+
+.auth-card h1,
+.auth-card h2 {
+    color: var(--primary);
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.auth-card .subtitle,
+.auth-card > p {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 24px;
+}
+
+.auth-logo {
+    text-align: center;
+    font-size: 35px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.auth-switch {
+    text-align: center;
+    margin-top: 20px;
+    color: var(--muted);
+}
+
+.auth-switch a {
+    font-weight: 700;
+    color: var(--secondary);
+}
+
+/* =========================================
+   LOGIN AND REGISTER TABS
+========================================= */
+
+#loginTab,
+#registerTab {
+    background: white;
+    color: var(--primary);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 10px 20px;
+    font-weight: 650;
+    margin: 5px 5px 12px 0;
+}
+
+#loginTab:hover,
+#registerTab:hover {
+    background: var(--primary-light);
+}
+
+#loginTab.active,
+#registerTab.active,
+#loginTab[aria-selected="true"],
+#registerTab[aria-selected="true"] {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+/* =========================================
+   FORMS AND INPUTS
+========================================= */
+
+.form-group {
+    margin-bottom: 17px;
+}
+
+.form-group label,
+label {
+    display: block;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 7px;
+    color: var(--text);
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+    color: var(--text);
+    background: white;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 3px rgba(52, 122, 85, 0.12);
+}
+
+input[type="file"] {
+    padding: 10px;
+    background: var(--surface-soft);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    width: auto;
+    margin-right: 7px;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* =========================================
+   ALL BUTTONS
+========================================= */
+
+button {
+    border-radius: 9px;
+    font-weight: 600;
+}
+
+/* Main application buttons */
+
+#analyzeButton,
+#speakButton,
+#priorityButton,
+#treatedButton,
+#refreshHistory,
+#removeButton,
+#logoutButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--primary);
+    color: white;
+    border: 1px solid var(--primary);
+    padding: 11px 18px;
+    margin: 5px 5px 5px 0;
+}
+
+#analyzeButton:hover,
+#speakButton:hover,
+#priorityButton:hover,
+#treatedButton:hover,
+#refreshHistory:hover,
+#removeButton:hover,
+#logoutButton:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(23, 75, 53, 0.15);
+}
+
+/* Secondary buttons */
+
+.btn-secondary,
+.secondary-btn {
+    background: white;
+    color: var(--primary);
+    border: 1px solid var(--border);
+    padding: 10px 16px;
+}
+
+.btn-secondary:hover,
+.secondary-btn:hover {
+    background: var(--primary-light);
+}
+
+/* Standard button classes */
+
+.btn,
+button.primary-btn,
+.primary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--primary);
+    color: white;
+    border: 1px solid var(--primary);
+    border-radius: 9px;
+    padding: 11px 19px;
+    font-weight: 650;
+}
+
+.btn:hover,
+button.primary-btn:hover,
+.primary-btn:hover {
+    background: var(--primary-dark);
+}
+
+.btn-danger,
+.delete-btn {
+    background: var(--accent);
+    color: white;
+    border: 0;
+    padding: 9px 14px;
+}
+
+.btn-success {
+    background: var(--success);
+    color: white;
+    border: 0;
+    padding: 9px 14px;
+}
+
+button.full-width,
+.full-width {
+    width: 100%;
+}
+
+/* =========================================
+   DASHBOARD
+========================================= */
+
+.dashboard {
+    width: min(1180px, 92%);
+    margin: 30px auto;
+}
+
+.dashboard-header {
+    margin-bottom: 25px;
+}
+
+.dashboard-header h1,
+.dashboard-header h2 {
+    color: var(--primary);
+}
+
+.dashboard-header p {
+    color: var(--muted);
+}
+
+.dashboard-grid,
+.stats-grid,
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.stats-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 24px 0;
+}
+
+.stat-card {
+    padding: 20px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.stat-card h3 {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.stat-card strong {
+    display: block;
+    color: var(--primary);
+    font-size: 27px;
+    margin-top: 8px;
+}
+
+/* =========================================
+   FARM INPUTS
+========================================= */
+
+.farm-inputs,
+.farm-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.farm-inputs .form-group,
+.farm-details .form-group {
+    margin-bottom: 5px;
+}
+
+/* =========================================
+   IMAGE UPLOAD
+========================================= */
+
+.upload-card {
+    padding: 25px;
+    margin: 22px 0;
+}
+
+.upload-area,
+.drop-area {
+    padding: 35px 20px;
+    border: 2px dashed #9bb9a2;
+    background: var(--surface-soft);
+    border-radius: 12px;
+    text-align: center;
+    transition: 0.2s;
+}
+
+.upload-area:hover,
+.drop-area:hover {
+    border-color: var(--primary);
+    background: #e8f2e9;
+}
+
+.upload-area p,
+.drop-area p {
+    color: var(--muted);
+    margin: 8px 0;
+}
+
+#imagePreview,
+.image-preview,
+.preview-image {
+    display: block;
+    max-width: 100%;
+    max-height: 320px;
+    object-fit: contain;
+    margin: 18px auto;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+}
+
+.upload-icon {
+    font-size: 42px;
+    color: var(--secondary);
+}
+
+/* =========================================
+   PREDICTION RESULTS
+========================================= */
+
+.result-section,
+#resultSection {
+    margin-top: 25px;
+}
+
+.result-card,
+#resultCard {
+    padding: 25px;
+    margin-bottom: 20px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.result-card h2,
+.result-card h3,
+.result-section h2,
+#resultCard h2,
+#resultCard h3 {
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.result-grid,
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.result-item {
+    padding: 15px;
+    background: var(--surface-soft);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+}
+
+.result-label {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.result-value {
+    display: block;
+    font-size: 17px;
+    font-weight: 750;
+    color: var(--primary);
+    overflow-wrap: anywhere;
+}
+
+.result-item strong {
+    color: var(--primary);
+}
+
+.confidence-value {
+    font-size: 26px;
+    color: var(--secondary);
+    font-weight: 800;
+}
+
+/* =========================================
+   FARMER AND TREATMENT INFORMATION
+========================================= */
+
+#farmerMessage,
+#treatmentIntro,
+#treatmentPlan {
+    padding: 15px;
+    margin: 12px 0;
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+}
+
+#phaseList {
+    padding-left: 22px;
+    margin: 12px 0;
+}
+
+#phaseList li {
+    margin-bottom: 8px;
+}
+
+/* =========================================
+   SEVERITY AND RISK
+========================================= */
+
+.severity,
+.risk-level,
+.status-badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 750;
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.severity.mild,
+.risk-low,
+.status-success {
+    background: #e3f3e8;
+    color: #21683f;
+}
+
+.severity.moderate,
+.risk-medium,
+.status-warning {
+    background: #fff2d8;
+    color: #946313;
+}
+
+.severity.severe,
+.risk-high,
+.status-danger {
+    background: #fbe6e6;
+    color: #a33232;
+}
+
+/* =========================================
+   PROGRESS BARS
+========================================= */
+
+.progress,
+.progress-bar {
+    height: 10px;
+    width: 100%;
+    background: #e4eae3;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 10px 0;
+}
+
+.progress-fill,
+.progress-bar-fill {
+    height: 100%;
+    background: var(--secondary);
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+/* =========================================
+   PREDICTION HISTORY
+========================================= */
+
+.history-section {
+    margin-top: 35px;
+}
+
+.history-list,
+#predictionHistory {
+    display: grid;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+/* Actual class created by script.js */
+
+.history-item {
+    padding: 20px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.history-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(25, 64, 44, 0.12);
+}
+
+.history-item h3,
+.history-item h4 {
+    color: var(--primary);
+    margin-bottom: 7px;
+}
+
+.history-item p {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 4px 0;
+}
+
+.history-item small {
+    display: block;
+    color: var(--muted);
+    margin-top: 8px;
+}
+
+.history-card {
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.history-card h3 {
+    color: var(--primary);
+    margin-bottom: 5px;
+}
+
+.history-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.history-actions {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+/* =========================================
+   ALERTS AND MESSAGES
+========================================= */
+
+.alert,
+.message,
+#authMessage,
+#errorMessage {
+    padding: 13px 16px;
+    border-radius: 9px;
+    margin: 14px 0;
+    font-size: 14px;
+}
+
+.alert-success,
+.success-message {
+    background: #e4f3e8;
+    color: #21683f;
+    border: 1px solid #b8ddc3;
+}
+
+.alert-error,
+.error-message {
+    background: #fbe8e8;
+    color: #9d3333;
+    border: 1px solid #e8bcbc;
+}
+
+.alert-warning {
+    background: #fff3dc;
+    color: #8a6219;
+    border: 1px solid #efd8a8;
+}
+
+.loading,
+.loading-message,
+#loading {
+    text-align: center;
+    color: var(--secondary);
+    padding: 20px;
+    font-weight: 600;
+}
+
+/* =========================================
+   TABLES
+========================================= */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th,
+td {
+    padding: 13px 15px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    font-size: 14px;
+}
+
+th {
+    background: var(--primary);
+    color: white;
+    font-weight: 650;
+}
+
+tr:hover td {
+    background: var(--surface-soft);
+}
+
+/* =========================================
+   DISCLAIMER
+========================================= */
+
+.disclaimer {
+    padding: 15px;
+    background: #fff8e9;
+    color: #76591f;
+    border-left: 4px solid var(--warning);
+    border-radius: 8px;
+    font-size: 13px;
+    margin: 20px 0;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+    margin-top: 45px;
+    padding: 22px;
+    background: var(--primary);
+    color: white;
+    text-align: center;
+    font-size: 13px;
+}
+
+footer p {
+    color: #e1ebe3;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 850px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-grid,
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .header nav,
+    .nav-links {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 600px) {
+    .auth-card {
+        padding: 25px 19px;
+    }
+
+    .dashboard {
+        width: 94%;
+        margin: 20px auto;
+    }
+
+    .stats-grid,
+    .farm-inputs,
+    .farm-details,
+    .result-grid,
+    .results-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .header {
+        padding: 16px;
+    }
+
+    .header select {
+        max-width: 100%;
+    }
+
+    .card,
+    .panel,
+    .dashboard-card,
+    .upload-card,
+    .result-card,
+    #resultCard {
+        padding: 17px;
+    }
+
+    .history-card {
+        align-items: flex-start;
+    }
+
+    .history-actions {
+        width: 100%;
+    }
+
+    .history-actions button {
+        flex: 1;
+    }
+
+    .section-title {
+        font-size: 20px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    #analyzeButton,
+    #speakButton,
+    #priorityButton,
+    #treatedButton,
+    #refreshHistory {
+        margin: 5px 3px;
+    }
+}
+
+/* =========================================
+   CROPCARE LOGIN AND REGISTER BUTTONS
+========================================= */
+
+#loginTab,
+#registerTab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 120px;
+    padding: 12px 24px;
+    margin: 5px;
+    background: #ffffff;
+    color: #174b35;
+    border: 1px solid #174b35;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+#loginTab:hover,
+#registerTab:hover {
+    background: #e5f0e8;
+    transform: translateY(-2px);
+}
+
+/* Selected tab */
+
+#loginTab.active,
+#registerTab.active,
+#loginTab[aria-selected="true"],
+#registerTab[aria-selected="true"] {
+    background: #174b35;
+    color: #ffffff;
+    border-color: #174b35;
+    box-shadow: 0 4px 10px rgba(23, 75, 53, 0.15);
+}
+
+/* Actual form submit buttons */
+
+#loginForm button[type="submit"],
+#registerForm button[type="submit"] {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    margin-top: 15px;
+    background: #174b35;
+    color: #ffffff;
+    border: none;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+#loginForm button[type="submit"]:hover,
+#registerForm button[type="submit"]:hover {
+    background: #103725;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(23, 75, 53, 0.2);
+}
+
+#loginForm button[type="submit"]:disabled,
+#registerForm button[type="submit"]:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
